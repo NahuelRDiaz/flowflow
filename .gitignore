@@ -1,0 +1,22 @@
+# Dependencias
+node_modules/
+
+# Vite (build del frontend)
+dist/
+
+# electron-builder (instaladores generados — no versionar, son binarios pesados)
+release/
+
+# Variables de entorno — NUNCA subir esto a git
+.env
+.env.local
+.env*.local
+
+# Sistema
+.DS_Store
+*.log
+
+# Editor
+.vscode/
+.idea/
+.vercel

@@ -1,0 +1,74 @@
+{
+  "name": "processflow-optimizer",
+  "version": "1.0.0",
+  "description": "Diagnóstico de procesos y priorización de automatización — AIONEX",
+  "author": "AIONEX",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "npm run build:python && vite build && electron .",
+    "dist:mac": "npm run build:python && vite build && electron-builder --mac",
+    "dist:win": "npm run build:python && vite build && electron-builder --win",
+    "dist:linux": "npm run build:python && vite build && electron-builder --linux",
+    "build:python": "node python-report/build.cjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "lucide-react": "^0.383.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.0"
+  },
+  "build": {
+    "appId": "com.aionex.processflow-optimizer",
+    "productName": "ProcessFlow Optimizer",
+    "files": [
+      "desktop/**/*",
+      "dist/**/*"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "target": "dmg",
+      "category": "public.app-category.business"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": "nsis"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": "AppImage",
+      "category": "Office"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "extraResources": [
+      {
+        "from": "python-report/dist",
+        "to": "python-report"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ]
+  }
+}

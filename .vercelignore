@@ -1,0 +1,11 @@
+node_modules
+dist
+release
+python-report/dist
+python-report/build
+python-report/*.spec
+.env.local
+.env
+*.AppImage
+*.exe
+*.dmg

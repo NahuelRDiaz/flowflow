@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Vite (build del frontend)
+dist/
+
+# electron-builder (instaladores generados — no versionar, son binarios pesados)
+release/
+
+# PyInstaller (binario congelado del generador de reportes)
+python-report/dist/
+python-report/build/
+python-report/*.spec
+
+# Variables de entorno — NUNCA subir esto a git
+.env
+.env.local
+.env*.local
+
+# Sistema
+.DS_Store
+*.log
+
+# Editor
+.vscode/
